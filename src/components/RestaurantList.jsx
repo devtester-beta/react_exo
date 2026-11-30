@@ -7,8 +7,16 @@ export default function RestaurantList({favorites=[], setFavorite})
 {
 
     function isFavorite(id){
-        const res = favorites.filter((e) => e === id);
-        return res[0];
+        return favorites.includes(id);
+    }
+
+    function onToggleFavorite(id){
+        if(isFavorite(id)){
+            const res = favorites.filter((e) => e!==id);
+            setFavorite([...res]);
+        }else{
+            setFavorite([...favorites, id]);
+        }
     }
 
     return (
@@ -21,8 +29,7 @@ export default function RestaurantList({favorites=[], setFavorite})
             name={r.name}
             category={r.category}
             isFavorite={isFavorite(r.id)}
-            setFavorite={setFavorite}
-            favorites={favorites}
+            onClick={onToggleFavorite}
           />
         ))}
       </div>
