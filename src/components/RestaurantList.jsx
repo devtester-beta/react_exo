@@ -11,11 +11,10 @@ export default function RestaurantList({favorites=[], setFavorite})
     }
 
     function onToggleFavorite(id){
-        if(isFavorite(id)){
-            setFavorite((previous) => [...previous.filter((e) => e !== id)]);
-        }else{
-            setFavorite((previous) => [...previous, id]);
-        }
+        setFavorite((previous) => {
+            if (previous.includes(id)) return previous.filter((e) => e !== id);
+            return [...previous, id];
+        });
     }
 
     return (
