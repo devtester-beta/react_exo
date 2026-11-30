@@ -1,8 +1,7 @@
 import { useState } from "react";
 import RestaurantList from "./components/RestaurantList";
 
-export default function App()
-{
+export default function App() {
   const [favoriteIds, setFavorite] = useState([]);
 
   return (
