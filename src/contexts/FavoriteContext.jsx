@@ -1,12 +1,26 @@
 import { createContext, useState } from "react";
 
-const FavoriteContext = createContext();
+export const FavoriteContext = createContext();
 
-export function FavoriteProvider() {
-  const [favoriteIds, setFavorite] = useState([]);
+export function FavoriteProvider({ children }) {
+  const [favoriteIds, setFavoriteIds] = useState([]);
+
+  function toggleFavorite(id) {
+    setFavoriteIds((previous) => {
+      if (previous.includes(id)) return previous.filter((e) => e !== id);
+      return [...previous, id];
+    });
+  }
+
+  function isFavorite(id) {
+    return favoriteIds.includes(id);
+  }
 
   return (
-    <FavoriteContext.Provider value={{ favoriteIds, setFavorite }}>
+    <FavoriteContext.Provider
+      value={{ favoriteIds, toggleFavorite, isFavorite }}
+    >
+      {children}
     </FavoriteContext.Provider>
   );
 }

@@ -1,19 +1,12 @@
+import { useContext } from "react";
 import restaurants from "../datas";
 import RestaurantCard from "./RestaurantCard";
+import { FavoriteContext } from "../contexts/FavoriteContext";
 
 const restos = restaurants;
 
-export default function RestaurantList({ favorites = [], setFavorite }) {
-  function isFavorite(id) {
-    return favorites.includes(id);
-  }
-
-  function onToggleFavorite(id) {
-    setFavorite((previous) => {
-      if (previous.includes(id)) return previous.filter((e) => e !== id);
-      return [...previous, id];
-    });
-  }
+export default function RestaurantList() {
+    const { toggleFavorite, isFavorite } = useContext(FavoriteContext);
 
   return (
     <div>
@@ -25,7 +18,7 @@ export default function RestaurantList({ favorites = [], setFavorite }) {
           name={r.name}
           category={r.category}
           isFavorite={isFavorite(r.id)}
-          onToggleFavorite={onToggleFavorite}
+          onToggleFavorite={toggleFavorite}
         />
       ))}
     </div>
