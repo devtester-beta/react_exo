@@ -12,10 +12,9 @@ export default function RestaurantList({favorites=[], setFavorite})
 
     function onToggleFavorite(id){
         if(isFavorite(id)){
-            const res = favorites.filter((e) => e!==id);
-            setFavorite([...res]);
+            setFavorite((previous) => [...previous.filter((e) => e !== id)]);
         }else{
-            setFavorite([...favorites, id]);
+            setFavorite((previous) => [...previous, id]);
         }
     }
 
@@ -29,7 +28,7 @@ export default function RestaurantList({favorites=[], setFavorite})
             name={r.name}
             category={r.category}
             isFavorite={isFavorite(r.id)}
-            onClick={onToggleFavorite}
+            onToggleFavorite={onToggleFavorite}
           />
         ))}
       </div>
