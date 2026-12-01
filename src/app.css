@@ -1,0 +1,75 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+main{
+    display: flex;
+    flex-direction: column;
+    gap: 2.5em;
+}
+
+#cartList {
+display: flex;
+flex-direction: column;
+padding: 10px;
+gap: 1em;
+width: 100%;
+max-width: 900px;
+margin: 0 auto;
+
+  table {
+    width: 100%;
+    border: 1px solid;
+  }
+
+  thead tr td {
+    border: 1px solid;
+  }
+
+  tbody tr:nth-child(odd) {
+    background-color: #ccc;
+  }
+
+  td {
+    padding: 5px;
+    text-align: center;
+  }
+
+  tbody tr td:first-child {
+    text-align: left;
+  }
+}
+
+#productBox{
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    padding: 5px;
+width: 100%;
+max-width: 900px;
+margin: 0 auto;
+
+h3{
+    text-align: center;
+}
+
+#productList {
+    display: grid;
+   grid-template-columns: repeat(4, 1fr);
+   gap: 1em;
+
+   div {
+    display: flex;
+    flex-direction: column;
+
+   }
+}
+
+}
+
+button{
+    cursor: pointer;
+    padding: 2px;
+}

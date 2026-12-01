@@ -5,7 +5,15 @@ export const CartContext = createContext();
 
 export function CartProvider({ children }) {
   const initialState = {
-    items: [],
+    items: [
+      {
+        id: 1,
+        name: "Clavier mécanique",
+        price: 25000,
+        category: "Informatique",
+        quantity: 1
+      },
+    ],
   };
   const [cart, dispatch] = useReducer(cartReducer, initialState);
 
