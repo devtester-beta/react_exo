@@ -1,7 +1,7 @@
 import { useContext } from "react";
 import { FavoriteContext } from "../contexts/FavoriteContext";
 import RestaurantCard from "./RestaurantCard";
-import restaurants from "../datas";
+import {restaurants} from "../datas";
 
 const restos = restaurants;
 

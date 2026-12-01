@@ -9,8 +9,12 @@ export function CartProvider({ children }) {
   };
   const [cart, dispatch] = useReducer(cartReducer, initialState);
 
+  function inCart(id){
+    return cart.items.some((p) => p.id === id);
+  }
+
   return (
-    <CartContext.Provider value={{ cart, dispatch }}>
+    <CartContext.Provider value={{ cart, inCart, dispatch }}>
       {children}
     </CartContext.Provider>
   );

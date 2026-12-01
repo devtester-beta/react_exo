@@ -1,0 +1,21 @@
+table{
+    width: 100%;
+    border: 1px solid;
+}
+
+thead tr td{
+    border: 1px solid;
+}
+
+tr:nth-child(2){
+    background-color: #ccc;
+}
+
+td{
+    padding: 5px;
+    text-align: center;
+}
+
+tbody tr td:first-child{
+    text-align: left;
+}
