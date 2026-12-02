@@ -2,14 +2,39 @@ function validatePayload(
   payload = {},
   keys = ["id", "name", "price", "category"],
 ) {
+  // 1. Vérification des types et des valeurs vides
+  const isPayloadValidObject =
+    typeof payload === "object" && payload !== null && !Array.isArray(payload);
+  const isKeysValidArray = Array.isArray(keys) && keys.length > 0;
+
+  if (!isPayloadValidObject || !isKeysValidArray) {
+    return false;
+  }
+
   const payloadKeys = Object.keys(payload);
+  if (payloadKeys.length === 0) {
+    return false;
+  }
+
+  // 2. Vérification de la correspondance exacte des clés
   const uniqueKeys = new Set(keys);
+  if (uniqueKeys.size !== keys.length) {
+    return false;
+  }
 
   const isValid =
     payloadKeys.length === uniqueKeys.size &&
     payloadKeys.every((key) => uniqueKeys.has(key));
 
   return isValid;
+}
+
+function validateString(value) {
+  return typeof value === "string" && value.trim().length > 0;
+}
+
+function validateNumber(value) {
+  return typeof value === "number" && Number.isFinite(value);
 }
 
 export default function cartReducer(state, action) {
@@ -21,19 +46,32 @@ export default function cartReducer(state, action) {
           ...state,
           items: [...state.items, { ...action.payload, quantity: 1 }],
         };
+      } else {
+        if (
+          !validateNumber(action.payload.id) ||
+          !validateNumber(action.payload.price) ||
+          !validateString(action.payload.name) ||
+          !validateString(action.payload.category)
+        ) {
+          return state;
+        }
+        return {
+          ...state,
+          items: state.items.map((prod) => {
+            if (prod.id === action.payload.id) {
+              return { ...prod, quantity: prod.quantity + 1 };
+            }
+            return prod;
+          }),
+        };
       }
-      return {
-        ...state,
-        items: state.items.map((prod) => {
-          if (prod.id === action.payload.id) {
-            return { ...prod, quantity: prod.quantity + 1 };
-          }
-          return prod;
-        }),
-      };
 
     case "REMOVE_PRODUCT":
-      if (!validatePayload(action.payload, ["id"])) return state;
+      if (
+        !validatePayload(action.payload, ["id"]) &&
+        !validateNumber(action.payload.id)
+      )
+        return state;
       if (!state.items.some((p) => p.id === action.payload.id)) {
         return state;
       }
@@ -50,7 +88,7 @@ export default function cartReducer(state, action) {
 
       if (
         index !== -1 &&
-        Number.isInteger(action.payload.quantity) &&
+        validateNumber(action.payload.quantity) &&
         action.payload.quantity > 0 &&
         state.items[index].quantity !== action.payload.quantity
       ) {
