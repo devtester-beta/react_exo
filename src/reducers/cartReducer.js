@@ -38,6 +38,10 @@ function validateNumber(value) {
 }
 
 export default function cartReducer(state, action) {
+  if (!validatePayload(action, ["type", "payload"])) {
+    return state;
+  }
+  
   switch (action.type) {
     case "ADD_PRODUCT":
       if (
@@ -72,7 +76,9 @@ export default function cartReducer(state, action) {
     case "REMOVE_PRODUCT":
       if (
         !validatePayload(action.payload, ["id"]) ||
-        !validateNumber(action.payload.id)
+        !validateNumber(action.payload.id) ||
+        !Number.isInteger(action.payload.id) ||
+        action.payload.id < 1
       ) {
         return state;
       }
@@ -90,6 +96,8 @@ export default function cartReducer(state, action) {
         !validateNumber(action.payload.id) ||
         !validateNumber(action.payload.quantity) ||
         !Number.isInteger(action.payload.quantity) ||
+        !Number.isInteger(action.payload.id) ||
+        action.payload.id < 1 ||
         action.payload.quantity < 1
       ) {
         return state;
