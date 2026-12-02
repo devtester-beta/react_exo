@@ -1,0 +1,91 @@
+import cartReducer from "./cartReducer";
+import { describe, expect, test } from "vitest";
+
+const state = {
+  items: [],
+};
+describe("validation de 'action'", () => {
+  test("rejette action sans payload", () => {
+    const action = { type: "ok" };
+    expect(cartReducer(state, action)).toBe(state);
+  });
+
+  test("rejette action sans type", () => {
+    const action = { payload: {} };
+    expect(cartReducer(state, action)).toBe(state);
+  });
+
+  test("rejette action avec une propriété supplementaire", () => {
+    const action = {
+      type: "ADD_PRODUCT",
+      payload: { id: 1, name: "ok", price: 500, category: "development" },
+      extra: true,
+    };
+    expect(cartReducer(state, action)).toBe(state);
+  });
+});
+
+describe("validation de 'ADD_PRODUCT' de cartReducer", () => {
+  test("ajout d'un nouveau produit sans erreur", () => {
+    const action = {
+      type: "ADD_PRODUCT",
+      payload: { id: 1, name: "ok", price: 500, category: "development" },
+    };
+    expect(cartReducer(state, action)).toEqual({
+      items: [
+        {
+          id: 1,
+          name: "ok",
+          price: 500,
+          category: "development",
+          quantity: 1,
+        },
+      ],
+    });
+  });
+
+  test("ajout d'un nouveau produit, reference doit être differente entre le nouveau state et l'ancien", () => {
+    const action = {
+      type: "ADD_PRODUCT",
+      payload: { id: 1, name: "ok", price: 500, category: "development" },
+    };
+    expect(cartReducer(state, action)).not.toBe(state);
+  });
+
+  test("ajout d'un nouveau produit, reference doit être differente entre le nouvel items et state.items", () => {
+    const action = {
+      type: "ADD_PRODUCT",
+      payload: { id: 1, name: "ok", price: 500, category: "development" },
+    };
+    const cart = cartReducer(state, action);
+    expect(cart.items).not.toBe(state.items);
+  });
+
+  test("ajout d'un nouveau produit, reference doit être differente entre items[0] et action.payload", () => {
+    const action = {
+      type: "ADD_PRODUCT",
+      payload: { id: 1, name: "ok", price: 500, category: "development" },
+    };
+    const cart = cartReducer(state, action);
+    expect(cart.items[0]).not.toBe(action.payload);
+  });
+
+  test("ajout d'un produit déjà existant sans erreur", () => {
+    const action = {
+      type: "ADD_PRODUCT",
+      payload: { id: 1, name: "ok", price: 500, category: "development" },
+    };
+    const state = {
+      items: [
+        { id: 1, name: "ok", price: 500, category: "development", quantity: 2 },
+        { id: 2, name: "nope", price: 100, category: "desk", quantity: 4 },
+      ],
+    };
+    expect(cartReducer(state, action)).toEqual({
+      items: [
+        { id: 1, name: "ok", price: 500, category: "development", quantity: 3 },
+        { id: 2, name: "nope", price: 100, category: "desk", quantity: 4 },
+      ],
+    });
+  });
+});
