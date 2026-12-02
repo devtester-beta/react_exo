@@ -1,6 +1,21 @@
+function validatePayload(
+  payload = {},
+  keys = ["id", "name", "price", "category"],
+) {
+  const payloadKeys = Object.keys(payload);
+  const uniqueKeys = new Set(keys);
+
+  const isValid =
+    payloadKeys.length === uniqueKeys.size &&
+    payloadKeys.every((key) => uniqueKeys.has(key));
+
+  return isValid;
+}
+
 export default function cartReducer(state, action) {
   switch (action.type) {
     case "ADD_PRODUCT":
+      if (!validatePayload(action.payload)) return state;
       if (!state.items.some((p) => p.id === action.payload.id)) {
         return {
           ...state,
@@ -18,6 +33,7 @@ export default function cartReducer(state, action) {
       };
 
     case "REMOVE_PRODUCT":
+      if (!validatePayload(action.payload, ["id"])) return state;
       if (!state.items.some((p) => p.id === action.payload.id)) {
         return state;
       }
@@ -27,6 +43,7 @@ export default function cartReducer(state, action) {
       };
 
     case "UPDATE_QUANTITY": {
+      if (!validatePayload(action.payload, ["id", "quantity"])) return state;
       const index = state.items.findIndex(
         (item) => item.id === action.payload.id,
       );
