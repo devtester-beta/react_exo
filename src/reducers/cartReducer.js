@@ -1,3 +1,5 @@
+import { validateNumber, validateString } from "../utils/cartValidation";
+
 function validatePayload(
   payload = {},
   keys = ["id", "name", "price", "category"],
@@ -29,19 +31,11 @@ function validatePayload(
   return isValid;
 }
 
-function validateString(value) {
-  return typeof value === "string" && value.trim().length > 0;
-}
-
-function validateNumber(value) {
-  return typeof value === "number" && Number.isFinite(value);
-}
-
 export default function cartReducer(state, action) {
   if (!validatePayload(action, ["type", "payload"])) {
     return state;
   }
-  
+
   switch (action.type) {
     case "ADD_PRODUCT":
       if (
