@@ -45,7 +45,10 @@ export default function cartReducer(state, action) {
         !validateNumber(action.payload.id) ||
         !validateNumber(action.payload.price) ||
         !validateString(action.payload.name) ||
-        !validateString(action.payload.category)
+        !validateString(action.payload.category) ||
+        !Number.isInteger(action.payload.id) ||
+        action.payload.id < 1 ||
+        action.payload.price <= 0
       ) {
         return state;
       }
@@ -86,7 +89,8 @@ export default function cartReducer(state, action) {
         !validatePayload(action.payload, ["id", "quantity"]) ||
         !validateNumber(action.payload.id) ||
         !validateNumber(action.payload.quantity) ||
-        !Number.isInteger(action.payload.quantity)
+        !Number.isInteger(action.payload.quantity) ||
+        action.payload.quantity < 1
       ) {
         return state;
       }
