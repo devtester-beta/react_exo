@@ -40,21 +40,21 @@ function validateNumber(value) {
 export default function cartReducer(state, action) {
   switch (action.type) {
     case "ADD_PRODUCT":
-      if (!validatePayload(action.payload)) return state;
+      if (
+        !validatePayload(action.payload) ||
+        !validateNumber(action.payload.id) ||
+        !validateNumber(action.payload.price) ||
+        !validateString(action.payload.name) ||
+        !validateString(action.payload.category)
+      ) {
+        return state;
+      }
       if (!state.items.some((p) => p.id === action.payload.id)) {
         return {
           ...state,
           items: [...state.items, { ...action.payload, quantity: 1 }],
         };
       } else {
-        if (
-          !validateNumber(action.payload.id) ||
-          !validateNumber(action.payload.price) ||
-          !validateString(action.payload.name) ||
-          !validateString(action.payload.category)
-        ) {
-          return state;
-        }
         return {
           ...state,
           items: state.items.map((prod) => {
@@ -68,10 +68,11 @@ export default function cartReducer(state, action) {
 
     case "REMOVE_PRODUCT":
       if (
-        !validatePayload(action.payload, ["id"]) &&
+        !validatePayload(action.payload, ["id"]) ||
         !validateNumber(action.payload.id)
-      )
+      ) {
         return state;
+      }
       if (!state.items.some((p) => p.id === action.payload.id)) {
         return state;
       }
@@ -81,15 +82,20 @@ export default function cartReducer(state, action) {
       };
 
     case "UPDATE_QUANTITY": {
-      if (!validatePayload(action.payload, ["id", "quantity"])) return state;
+      if (
+        !validatePayload(action.payload, ["id", "quantity"]) ||
+        !validateNumber(action.payload.id) ||
+        !validateNumber(action.payload.quantity) ||
+        !Number.isInteger(action.payload.quantity)
+      ) {
+        return state;
+      }
       const index = state.items.findIndex(
         (item) => item.id === action.payload.id,
       );
 
       if (
         index !== -1 &&
-        validateNumber(action.payload.quantity) &&
-        action.payload.quantity > 0 &&
         state.items[index].quantity !== action.payload.quantity
       ) {
         const updatedItems = [...state.items];
