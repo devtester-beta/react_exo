@@ -185,4 +185,40 @@ describe("validation de 'ADD_PRODUCT' de cartReducer", () => {
     const cart = cartReducer(state, action);
     expect(cart).toBe(state);
   });
+
+  test("rejet d'ajout d'un nouveau produit avec name=null", () => {
+    const action = {
+      type: "ADD_PRODUCT",
+      payload: { id: 1, name: null, price: 500, category: "development" },
+    };
+    const cart = cartReducer(state, action);
+    expect(cart).toBe(state);
+  });
+
+  test("rejet d'ajout d'un nouveau produit avec name=123", () => {
+    const action = {
+      type: "ADD_PRODUCT",
+      payload: { id: 1, name: 123, price: 500, category: "development" },
+    };
+    const cart = cartReducer(state, action);
+    expect(cart).toBe(state);
+  });
+
+  test("rejet d'ajout d'un nouveau produit avec prix=Infinity", () => {
+    const action = {
+      type: "ADD_PRODUCT",
+      payload: { id: 1, name: "ok", price: Infinity, category: "development" },
+    };
+    const cart = cartReducer(state, action);
+    expect(cart).toBe(state);
+  });
+
+  test("rejet d'ajout d'un nouveau produit avec prix=NaN", () => {
+    const action = {
+      type: "ADD_PRODUCT",
+      payload: { id: 1, name: "ok", price: NaN, category: "development" },
+    };
+    const cart = cartReducer(state, action);
+    expect(cart).toBe(state);
+  });
 });
