@@ -1,4 +1,4 @@
-import { validateNumber, validateString } from "../utils/cartValidation";
+import { validateNumber, validateString, validateProduct } from "../utils/cartValidation";
 
 function validatePayload(
   payload = {},
