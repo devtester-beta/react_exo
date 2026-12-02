@@ -1,4 +1,4 @@
-import { createContext, useEffect, useReducer } from "react";
+import { createContext, useEffect, useReducer, useState } from "react";
 import cartReducer from "../reducers/cartReducer";
 import { validateProduct } from "../utils/cartValidation";
 
@@ -6,8 +6,7 @@ export const CartContext = createContext();
 
 const initialState = () => {
   const init = {
-    items: [
-    ],
+    items: [],
   };
 
   try {
@@ -35,18 +34,25 @@ const initialState = () => {
 };
 
 export function CartProvider({ children }) {
-  const [cart, dispatch] = useReducer(cartReducer, undefined,initialState);
+  const [cart, dispatch] = useReducer(cartReducer, undefined, initialState);
+  const [persistenceError, setPersistenceError] = useState(null);
 
-  function inCart(id){
+  function inCart(id) {
     return cart.items.some((p) => p.id === id);
   }
 
   useEffect(() => {
-    localStorage.setItem('cart', JSON.stringify(cart));
-  }, [cart])
+    try {
+      localStorage.setItem("cart", JSON.stringify(cart));
+      setPersistenceError(null);
+    } catch (error) {
+      console.error(error);
+      setPersistenceError("Erreur lors de la persistance");
+    }
+  }, [cart]);
 
   return (
-    <CartContext.Provider value={{ cart, inCart, dispatch }}>
+    <CartContext.Provider value={{ cart, inCart, dispatch, persistenceError }}>
       {children}
     </CartContext.Provider>
   );
